@@ -1,4 +1,4 @@
-@font-face {
+    @font-face {
     font-family: 'Pretendard';
     src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/noonfonts_2107@1.1/Pretendard.woff') format('woff');}
 
@@ -51,17 +51,23 @@ section:last-child {padding-bottom: 100px;}
 #button i {font-size: 30px; line-height: 45px;}
 
 /*head*/
+header {padding: 20px; width: 100%; position: fixed; right: 0; z-index: 99; background-color: transparent;}
 header .mo_only {display: none;}
 header .mo_only span {width: 50px; height: 10px; background-color: #fff;}
 
 header {padding: 20px; width: 100%; position: fixed; right: 0; z-index: 99; background-color: transparent;}
-header .menu {height: 100%; display: none;}
-header .menu ul {display: flex; justify-content: center; align-items: flex-end; height: 100%; width: 100%; flex-direction: column;}
-header .menu ul li {margin-bottom: 20px;}
-header .menu ul li a:after {content: ""; display: inline-block; background: #48454a; width: 3px; height: 3px; border-radius: 50px; margin-left: 5px; transition: all 0.3s;}
-header .menu ul li a {font-size: 18px; height: 100%; color: #48454a; display: flex; align-items: center; transition: all 0.3s;}
-header .menu ul li a:hover {color: #af88d8; padding-right: 10px;}
-header .menu ul li a:hover:after {background: #af88d8;}
+header .menu {display: block; position: fixed; top: 50%; right: 35px; transform: translateY(-50%); height: auto; z-index: 999;}
+header .menu ul { display: flex; flex-direction: column; justify-content: center; align-items: flex-end; gap: 22px; height: auto; width: auto;}
+header .menu ul li {margin-bottom: 0px;}
+header .menu ul li a { display: flex; align-items: center; height: 100%; color: #888; font-size: 15px; transition: all 0.3s ease;}
+header .menu ul li a:after {content: ""; display: inline-block; background: #888; width: 5px; height: 5px; border-radius: 50px; margin-left: 10px; transition: all 0.3s ease;}
+header .menu ul li a:hover {color: #8f2ceb; padding-right: 5px;}
+header .menu ul li a:hover:after {background: #8f2ceb;}
+header .menu ul li a.active {color: #815ba4; font-weight: 700; padding-right: 5px;}
+header .menu ul li a.active::after {background: #815ba4; transform: scale(1.5);}
+@media (max-width: 768px) {
+    header .menu {display: none;}
+}
 
 header .nav {background-color: var(--tab-color); width: 25em; height: 6em; border-radius: 2em; padding: 0 2em; box-shadow: 0 1em 1em rgba(0,0,0,0.2); display: flex; align-items: center; position: relative; overflow: hidden; left: 50%; transform: translateX(-50%); opacity: 0.3;}
 header .nav:hover {opacity: 1; transition: all 0.3s; margin-top: 5px; box-shadow: 0px 5px 30px -10px #857a87;}
@@ -261,7 +267,8 @@ header .nav__link:nth-child(5).active~.nav__light {background-color: var(--bell-
 /*section04*/
 .section04 {padding-bottom: 100px;}
 
-.section05 {border-top: 1px solid #fff; padding: 50px 0 30px;}
+/*section05*/
+.section05 {border-top: 1px solid #fff; padding: 50px 0;}
 .section05 .wrap {position: relative; padding-bottom: 50px;}
 .section05 .title {margin-bottom: 50px;}
 .section05 h2 {color: #fff; font-size: 26px; margin-bottom: 15px;}
@@ -294,6 +301,225 @@ header .nav__link:nth-child(5).active~.nav__light {background-color: var(--bell-
 .popup-1 .popup_next {right: 5%;}
 .popup-1 .popup_close {top: 5%; right: 5%; position: absolute;}
 
+/*section07*/
+.section07 {
+    border-top: 1px solid #fff;
+    padding: 50px 0;
+}
+
+.section07 .title {
+    margin-bottom: 50px;
+}
+
+.section07 h2 {
+    color: #fff;
+    font-size: 26px;
+    margin-bottom: 15px;
+}
+
+.section07 h2 span {
+    font-weight: 300;
+}
+
+.section07 h2 span:before {
+    content: "";
+    width: 1px;
+    height: 20px;
+    background: #fff;
+    display: inline-block;
+    margin: 0 20px;
+}
+
+/* 카테고리 버튼 */
+
+.section07 .ca_btn {
+    padding-bottom: 40px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.section07 .ca_btn button {
+    transition: all .3s ease;
+    border-radius: 100px;
+    background: none;
+    font-weight: 700;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 20px;
+    opacity: .4;
+    color: #fff;
+}
+
+.section07 .ca_btn button:hover,
+.section07 .ca_btn button.active {
+    opacity: 1;
+    color: #fff;
+}
+
+/* 프로젝트 그리드 */
+
+.section07 .grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    margin: 0 auto;
+    max-width: 90%;
+}
+
+.section07 .item {
+    width: 100%;
+    min-width: 0;
+}
+
+.section07 .item.hide {
+    display: none;
+}
+
+/* 프로젝트 표지 */
+
+.section07 .project-card {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 8px;
+    cursor: pointer;
+    background: #fff;
+}
+
+.section07 .project-card > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .5s ease;
+}
+
+.section07 .project-card:hover > img {
+    transform: scale(1.05);
+}
+
+/* Hover 영역 */
+
+.section07 .project-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 25px;
+    color: #fff;
+    background: linear-gradient(
+        to top,
+        rgba(0,0,0,.75),
+        transparent 75%
+    );
+    opacity: 0;
+    transition: opacity .3s ease;
+}
+
+.section07 .project-card:hover .project-overlay {
+    opacity: 1;
+}
+
+.section07 .project-overlay span {
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.section07 .project-overlay p {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.section07 .project-overlay b {
+    font-size: 13px;
+    color: #d4b3ff;
+}
+
+/* 팝업 내부용 원본 이미지 보관 */
+.section07 .project-images {
+    display: none;
+}
+
+/* =========================
+PROJECT MODAL
+========================= */
+
+.project-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: rgba(0,0,0,.9);
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    box-sizing: border-box;
+}
+
+.project-modal.show {
+    display: flex;
+}
+
+.modal-inner {
+    position: relative;
+    width: 100%;
+    max-width: 1450px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 35px;
+    box-sizing: border-box;
+    background: #f5f5f5;
+    border-radius: 12px;
+}
+
+.modal-close {
+    position: sticky;
+    top: 0;
+    margin-left: auto;
+    margin-bottom: 15px;
+    display: block;
+    width: 42px;
+    height: 42px;
+    font-size: 35px;
+    line-height: 1;
+    color: #222;
+    background: #fff;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 5;
+}
+
+.modal-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.modal-content img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    background: #fff;
+}
+
+/* 첫 번째 표지 이미지 */
+
+.modal-content img:first-child {
+    align-self: start;
+}
+
+/* 나머지 이미지 */
+
+.modal-content img:not(:first-child) {
+    align-self: start;
+}
+
 /*footer*/
 footer {height: 100px; background: #0d0611; border-top: 1px solid #2f2f2f;}
-
