@@ -1,6 +1,56 @@
 $(function(){
     var winWidth=$(window).width();
 
+
+/* PORTFOLIO NAVIGATION */
+/* PORTFOLIO NAVIGATION */
+$(document).ready(function() {
+
+    const $menuLinks = $('header .menu a');
+    const $sections = $('section[id]');
+
+    // 스크롤 위치에 따라 현재 메뉴 변경
+    $(window).on('scroll', function() {
+
+        let currentSection = '';
+        const scrollPosition = $(window).scrollTop();
+
+        $sections.each(function() {
+            const sectionTop = $(this).offset().top;
+
+            if (scrollPosition >= sectionTop - 200) {
+                currentSection = $(this).attr('id');
+            }
+        });
+
+        $menuLinks.removeClass('active');
+
+        $menuLinks.filter('[href="#' + currentSection + '"]')
+                .addClass('active');
+    });
+
+    // 메뉴 클릭 시 부드럽게 이동
+    $menuLinks.on('click', function(e) {
+        e.preventDefault();
+
+        const target = $(this).attr('href');
+        const $target = $(target);
+
+        if (!$target.length) return;
+
+        // 기존 이동 애니메이션 중단 후 새 위치로 이동
+        $('html, body').stop(true).animate({
+            scrollTop: $target.offset().top
+        }, 1000, 'swing');
+
+        // 클릭한 메뉴 활성화
+        $menuLinks.removeClass('active');
+        $(this).addClass('active');
+    });
+
+});
+
+
     var btn = $('#button');
     $(window).scroll(function() {
         if ($(window).scrollTop() > 300) {
@@ -161,4 +211,82 @@ $(function(){
         $('.popup-1 .container-1').empty();
         $('.popup-1').hide();
     });
+
+    // Section07
+    
+/* SECTION07 CATEGORY FILTER */
+
+$('.section07 .filter-btn').on('click', function() {
+
+    const filter = $(this).data('filter');
+
+    $('.section07 .filter-btn').removeClass('active');
+    $(this).addClass('active');
+
+    $('.section07 .grid .item').each(function() {
+
+        const isMatch = filter === 'all' || $(this).hasClass(filter);
+
+        $(this).toggle(isMatch);
+
+    });
+
+});
+
+
+/* PROJECT POPUP */
+
+$('.section07 .project-card').on('click', function() {
+
+    const $project = $(this).closest('.item');
+    const $images = $project.find('.project-images img');
+    const $modalContent = $('.project-modal .modal-content');
+
+    $modalContent.empty();
+
+    $images.each(function() {
+
+        const src = $(this).attr('src');
+
+        if (src) {
+            $('<img>', {
+                src: src,
+                alt: $(this).attr('alt') || ''
+            }).appendTo($modalContent);
+        }
+
+    });
+
+    $('.project-modal').addClass('show');
+    $('body').css('overflow', 'hidden');
+
+});
+
+
+/* CLOSE POPUP */
+
+function closeProjectModal() {
+    $('.project-modal').removeClass('show');
+    $('.project-modal .modal-content').empty();
+    $('body').css('overflow', '');
+}
+
+$('.project-modal .modal-close').on('click', closeProjectModal);
+
+$('.project-modal').on('click', function(e) {
+
+    if ($(e.target).is('.project-modal')) {
+        closeProjectModal();
+    }
+
+});
+
+$(document).on('keydown', function(e) {
+
+    if (e.key === 'Escape') {
+        closeProjectModal();
+    }
+
+});
+
 });
