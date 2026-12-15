@@ -1,64 +1,836 @@
+/* =========================================================
+   RESPONSIVE : PORTFOLIO
+   기존 HTML 내부 <style>의 기본 디자인은 유지하고,
+   화면 크기에 따른 레이아웃만 조정합니다.
+========================================================= */
+
+/* 노트북 / 작은 데스크톱 */
 @media (max-width: 1490px) {
-    #profile .wrap {flex-direction: column; align-items: center;}
-    #profile .wrap>div {width: 90%; margin-bottom: 30px;}
-    #profile .info .profile_img {width: 25%;}
-    #profile .edu_box {display: flex; justify-content: space-between; flex-wrap: wrap;}
-    #profile .edu_box .edu_text {width: 33.3333%; margin-bottom: 40px;}
-    #profile .info_edu .edu_date {margin-bottom: 10px;}
+    section {padding-left: 10px!important; padding-right: 10px!important; box-sizing: border-box;}
 
-    .wrap {padding: 0 15px;}
+    .skill {width: 100%;}
 
-    .section05 .swiper-button-next, .swiper-button-prev {display: none;}
+    .skill_wrap .skill {width: 30%;}
+
+    .section02 .wrap {
+        gap: 30px;
+        padding: 80px 20px;
+    }
+
+    .section02 .wrap > div {
+        padding: 40px 30px;
+    }
+
+    .section02 .left,
+    .section02 .right {
+        width: 48%;
+    }
+
+    .section02 .info {
+        gap: 25px;
+    }
+
+    .section02 .info .profile_img {
+        width: 34%;
+    }
+
+    .section02 .info ul {
+        width: 62%;
+    }
+
+    .section02 .info ul li .info_tit {
+        margin-right: 20px;
+    }
+
+    .section02 .edu_box {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+    }
+
+    .section02 .edu_box .edu_text {
+        width: 100%;
+        margin-bottom: 25px;
+    }
+
+    .section02 .info_edu .edu_date {
+        margin-bottom: 10px;
+    }
+
+    .section03 .down {
+        gap: 30px;
+    }
+
+    .section03 .down .left {
+        width: 42%;
+    }
+
+    .section03 .down .right {
+        width: 58%;
+    }
+
+    .section03 .down .right img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
+    .section03 .card ul {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .section03 .card ul li {
+        margin-right: 0;
+    }
+
+    .section07 .grid {
+        max-width: 94%;
+        gap: 20px;
+    }
 }
 
+/* 태블릿 가로 / 작은 노트북 */
 @media (max-width: 1199px) {
-    nav.menu {display: none;}
-    .license {margin-bottom: 30px;}
-    .section03 .card ul li {margin-right: 10px;}
+    header nav.menu {
+        display: none;
+    }
+
+    header .mo_btn.mo_only {
+        display: flex;
+    }
+
+    .section02 .wrap {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .section02 .wrap > div {
+        width: 100%;
+        max-width: 900px;
+        box-sizing: border-box;
+        margin-bottom: 25px;
+    }
+
+    .section02 .left,
+    .section02 .right {
+        width: 100%;
+    }
+
+    .section02 .info .profile_img {
+        width: 28%;
+    }
+
+    .section02 .info ul {
+        width: 65%;
+    }
+
+    .section02 .edu_box {
+        display: grid;
+        gap: 20px;
+    }
+
+    .section02 .edu_box .edu_text {
+        width: 100%;
+        margin-bottom: 10px;
+        min-width: 0;
+    }
+
+    .section02 .info_edu .edu_date {
+        font-size: 17px;
+    }
+
+    .section03 .down {
+        flex-direction: column;
+        margin-top: 35px;
+    }
+
+    .section03 .down .left,
+    .section03 .down .right {
+        width: 100%;
+    }
+
+    .section03 .down .left a {
+        margin-top: 35px;
+    }
+
+    .section03 .down .right {
+        margin-top: 35px;
+    }
+
+    .section03 .down .right img {
+        width: 100%;
+    }
+
+    .section03 .card {
+        min-height: auto;
+        padding: 25px 30px 45px;
+        box-sizing: border-box;
+    }
+
+    .section03 .card01,
+    .section03 .card02,
+    .section03 .card03,
+    .section03 .card04,
+    .section03 .card05,
+    .section03 .card06 {
+        top: auto;
+    }
+
+    .section04 {
+        padding-top: 30px;
+        padding-bottom: 70px;
+    }
+
+    .section05 .swiper {
+        width: 90%;
+    }
+
+    .section05 .swiper-button-next,
+    .section05 .swiper-button-prev {
+        display: none;
+    }
+
+    .section07 .grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .section07 .ca_btn button {
+        font-size: 16px;
+        padding: 14px 18px;
+    }
 }
 
-@media (max-width: 1165px) {
-    .section03 .down {flex-direction: column; margin-top: 30px;}
-    .section03 .down .left {width: 100%;}
-    .section03 .down .left a {margin-top: 50px;}
-    .section03 .card {padding: 10px 0; min-height: auto;}
-    .section03 .card01 {top: 0;}
-    .section03 .card02 {top: 40px;}
-    .section03 .card03 {top: 80px;}
-    .section03 .card04 {top: 120px;}
-    .section03 .card05 {top: 160px;}
-    .section03 .down .right {margin-top: 50px;}
-    .section03 .down .right img {width: 100%;}
+/* 태블릿 세로 */
+@media (max-width: 900px) {
+    .section02 .wrap {
+        padding: 65px 20px;
+    }
 
-    .section04 {padding: 100px 0;}
+    .section02 .wrap > div {
+        padding: 35px 28px;
+    }
 
-    .section05 .swiper {width: 95%;}
+    .section02 .info {
+        align-items: center;
+        gap: 25px;
+        margin-bottom: 55px;
+    }
+
+    .section02 .info .profile_img {
+        width: 32%;
+    }
+
+    .section02 .info ul li {
+        margin-bottom: 18px;
+    }
+
+    .section02 .info ul li .info_tit {
+        width: 70px;
+        margin-right: 15px;
+        font-size: 14px;
+    }
+
+    .section02 .info ul li .info_tit_kr {
+        font-size: 17px;
+    }
+
+    .section02 .info ul li .info_text {
+        font-size: 15px;
+        word-break: break-word;
+    }
+
+    .section02 .info ul li .info_text_kr {
+        font-size: 25px;
+    }
+
+    .section02 h3 {
+        font-size: 29px;
+    }
+
+    .section02 h3 span {
+        font-size: 14px;
+    }
+
+    .section03 .card .title {
+        flex-wrap: wrap;
+        gap: 8px;
+        font-size: 23px;
+    }
+
+    .section03 .card .title span {
+        font-size: 14px;
+    }
+
+    .section03 .card .title span:before {
+        margin: 0 10px;
+    }
+
+    .section03 .card ul li {
+        padding: 8px 14px;
+        font-size: 14px;
+    }
+
+    .section05 {
+        padding: 45px 0;
+    }
+
+    .section05 .title,
+    .section07 .title {
+        margin-bottom: 35px;
+    }
+
+    .section05 h2,
+    .section07 h2 {
+        font-size: 24px;
+    }
+
+    .section07 .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+        max-width: 100%;
+    }
+
+    .section07 .project-overlay {
+        padding: 18px;
+    }
+
+    .section07 .project-overlay p {
+        font-size: 18px;
+    }
+
+    .project-modal {
+        padding: 24px;
+    }
+
+    .modal-inner {
+        padding: 25px;
+    }
+
+    .modal-content {
+        gap: 14px;
+    }
 }
 
-@media (max-width: 991px) {
-    #profile {overflow: hidden;}
+/* 모바일 */
+@media (max-width: 767px) {
+    body {
+        overflow-x: hidden;
+    }
+
+    header {
+        z-index: 999;
+    }
+
+    header .mo_btn.mo_only {
+        display: flex;
+        position: fixed;
+        top: 18px;
+        right: 18px;
+        z-index: 1002;
+        align-items: center;
+        justify-content: center;
+    }
+
+    header .mo_nav.mo_only {
+        z-index: 1001;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    header .mo_nav nav ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 22px;
+    }
+
+    header .mo_nav nav ul li a {
+        font-size: 18px;
+    }
+
+    footer {display: none!important;}
+
+    section {padding-left: 0!important; padding-right: 0!important;}
+
+    .section01 {
+        min-height: 100svh;
+        overflow: hidden;
+    }
+
+    .section01 .text-animation {
+        min-height: 100svh;
+        padding: 0 12px;
+        box-sizing: border-box;
+    }
+
+    .section01 .text-wrapper h2 {
+        font-size: 16vw;
+        -webkit-text-stroke-width: 1px;
+    }
+
+    .section01 .first-image {
+        background-size: 50% 65px;
+    }
+
+    .section01 .second-image {
+        background-size: 50% 80px;
+    }
+
+    .section01 .third-image {
+        background-size: 50% 95px;
+    }
+
+    .section02 .wrap {
+        padding: 50px 15px;
+        gap: 18px;
+    }
+
+    .section02 .wrap > div {
+        padding: 28px 20px;
+        border-radius: 15px;
+        margin-bottom: 0;
+    }
+
+    .section02 .info {
+        flex-direction: column;
+        align-items: center;
+        margin-bottom: 45px;
+    }
+
+    .section02 .info .profile_img {
+        width: min(65%, 250px);
+        margin: 0 auto 25px;
+    }
+
+    .section02 .info ul {
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    .section02 .info ul li {
+        justify-content: center;
+        margin-bottom: 18px;
+    }
+
+    .section02 .info ul li .info_tit {
+        width: 75px;
+        margin-right: 20px;
+    }
+
+    .section02 .info ul li .info_text {
+        min-width: 0;
+        text-align: left;
+        font-size: 15px;
+    }
+
+    .section02 .info ul li .info_text_kr {
+        font-size: 24px;
+    }
+
+    .section02 h3 {
+        font-size: 25px;
+        flex-wrap: wrap;
+    }
+
+    .section02 h3 span {
+        font-size: 12px;
+        padding-left: 8px;
+        margin-left: 8px;
+    }
+
+    .section02 .edu_box {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .section02 .edu_box .edu_text {
+        width: 100%;
+        margin-bottom: 22px;
+    }
+
+    .section02 .info_edu .edu_date {
+        font-size: 15px;
+        padding: 5px 8px;
+    }
+
+    .section02 .info_edu .edu_tit {
+        font-size: 19px;
+    }
+
+    .section02 .edu_text p {
+        font-size: 14px;
+        line-height: 1.7;
+        word-break: keep-all;
+    }
+
+    .license ul {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px 10px;
+    }
+
+    .license ul li {
+        width: 100%;
+        margin-bottom: 8px;
+        font-size: 14px;
+    }
+
+    .license ul li p:nth-child(2) {
+        font-size: 15px;
+        word-break: keep-all;
+    }
+
+    .section02 .skill_wrap {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 25px 10px;
+    }
+
+    .section02 .skill {
+        width: 100%;
+        margin: 0;
+    }
+
+    .section02 .skill img {
+        width: 45%;
+        max-width: 55px;
+    }
+
+    .section02 .skill i {
+        font-size: 42px;
+    }
+
+    .section02 .skill p {
+        font-size: 12px;
+    }
+
+    .section03 .wrap {
+        padding: 0 15px;
+    }
+
+    .section03 .card {
+        position: relative;
+        top: auto !important;
+        min-height: 0;
+        padding: 25px 20px 35px;
+        margin-bottom: 18px;
+        border-radius: 12px;
+    }
+
+    .section03 .card h3 {
+        font-size: 18px;
+    }
+
+    .section03 .card h3 span {
+        margin-left: 10px;
+    }
+
+    .section03 .down {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+        margin-top: 25px;
+        font-size: 16px;
+    }
+
+    .section03 .down .left,
+    .section03 .down .right {
+        width: 100%;
+    }
+
+    .section03 .card .title {
+        display: block;
+        font-size: 21px;
+        margin: 8px 0 20px;
+        line-height: 1.5;
+    }
+
+    .section03 .card .title span {
+        display: block;
+        margin-top: 5px;
+        font-size: 13px;
+    }
+
+    .section03 .card .title span:before {
+        display: none;
+    }
+
+    .section03 .card ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+        overflow: visible;
+    }
+
+    .section03 .card ul li {
+        padding: 7px 11px;
+        margin: 0;
+        font-size: 12px;
+    }
+
+    .section03 .down .left a {
+        margin-top: 25px;
+        font-size: 15px;
+    }
+
+    .section03 .down .right {
+        margin-top: 0;
+    }
+
+    .section03 .down .right img {
+        width: 100%;
+        height: auto;
+    }
+
+    .section04 {
+        padding: 20px 0 50px;
+    }
+
+    .section05 {
+        padding: 40px 0 55px;
+    }
+
+    .section05 .wrap {
+        padding: 0 15px 35px;
+    }
+
+    .section05 .title {
+        margin-bottom: 25px;
+    }
+
+    .section05 h2,
+    .section07 h2 {
+        font-size: 21px;
+        line-height: 1.5;
+    }
+
+    .section05 h2 span,
+    .section07 h2 span {
+        display: block;
+        font-size: 12px;
+        margin-top: 4px;
+    }
+
+    .section05 h2 span:before,
+    .section07 h2 span:before {
+        display: none;
+    }
+
+    .section05 .title h3 {
+        font-size: 13px;
+    }
+
+    .section05 .swiper {
+        width: 100%;
+    }
+
+    .section05 .swiper-slide img {
+        border-radius: 15px;
+    }
+
+    .section05 .swiper-pagination {
+        bottom: 0;
+    }
+
+    .section07 {
+        padding: 40px 0 55px;
+    }
+
+    .section07 .wrap {
+        padding: 0 15px;
+    }
+
+    .section07 .title {
+        margin-bottom: 25px;
+    }
+
+    .section07 .ca_btn {
+        justify-content: flex-start;
+        gap: 6px;
+        padding-bottom: 25px;
+    }
+
+    .section07 .ca_btn button {
+        padding: 9px 13px;
+        font-size: 12px;
+        border: 1px solid rgba(255,255,255,.25);
+    }
+
+    .section07 .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        max-width: 100%;
+    }
+
+    .section07 .project-card {
+        height: auto;
+        aspect-ratio: 3 / 4;
+        border-radius: 6px;
+    }
+
+    .section07 .project-card > img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    /* 모바일은 hover가 없으므로 제목 오버레이를 항상 약하게 표시 */
+    .section07 .project-overlay {
+        padding: 12px;
+        opacity: 1;
+        background: linear-gradient(to top, rgba(0,0,0,.78), transparent 85%);
+    }
+
+    .section07 .project-overlay span {
+        font-size: 9px;
+        letter-spacing: 1px;
+        margin-bottom: 4px;
+    }
+
+    .section07 .project-overlay p {
+        font-size: 13px;
+        line-height: 1.4;
+        margin-bottom: 5px;
+        word-break: keep-all;
+    }
+
+    .section07 .project-overlay b {
+        font-size: 10px;
+    }
+
+    .project-modal {
+        padding: 10px;
+        align-items: center;
+    }
+
+    .modal-inner {
+        width: 100%;
+        max-width: none;
+        max-height: 94svh;
+        padding: 15px;
+        border-radius: 10px;
+    }
+
+    .modal-close {
+        width: 35px;
+        height: 35px;
+        font-size: 29px;
+        margin-bottom: 10px;
+    }
+
+    .modal-content {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .modal-content img {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+    }
+
+    .modal-content.single-image {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .modal-content.single-image img {
+        width: 90%;
+        max-width: 90%;
+        max-height: 78svh;
+        object-fit: contain;
+    }
+
+    footer {
+        height: 70px;
+    }
 }
 
-@media (max-width: 1024px) {
-
-}
-
-@media (max-width: 769px) {
-    #profile .info {flex-direction: column;}
-    #profile .info .profile_img {width: 65%; margin: 0 auto;}
-    .section02 .info ul {margin-top: 50px;}
-    #profile .edu_box {flex-direction: column;}
-    #profile .edu_box .edu_text {width: 100%;}
-    .license ul li {width: 45%;}
-    .section02 .info {align-items: start;}
-
-    .section03 .down .skill {overflow: hidden;}
-    .section03 .card ul {overflow-y: scroll;}
-    .section03 .card ul::-webkit-scrollbar {display: none;}
-}
-
+/* 작은 모바일 */
 @media (max-width: 480px) {
-    .section02 .info ul {width: 90%;}
+    .section02 .wrap {
+        padding: 35px 12px;
+    }
 
-    .section03 .card ul li {padding: 10px 15px; font-size: 12px;}
+    .section02 .wrap > div {
+        padding: 24px 16px;
+    }
+
+    .section02 .info ul li .info_tit {
+        width: 65px;
+        margin-right: 12px;
+    }
+
+    .section02 .info ul li .info_tit_kr {
+        font-size: 15px;
+    }
+
+    .section02 .info ul li .info_tit_en {
+        font-size: 11px;
+    }
+
+    .section02 .info ul li .info_text {
+        font-size: 13px;
+    }
+
+    .section02 .info ul li .info_text_kr {
+        font-size: 21px;
+    }
+
+    .section02 .edu_text p {
+        font-size: 13px;
+    }
+
+    .section02 .info_edu .edu_tit {
+        font-size: 17px;
+    }
+
+    .section02 .skill_wrap {
+        gap: 20px 6px;
+    }
+
+    .section02 .skill p {
+        font-size: 11px;
+    }
+
+    .section03 .card {
+        padding: 22px 16px 30px;
+    }
+
+    .section03 .card .title {
+        font-size: 19px;
+    }
+
+    .section07 .grid {
+        gap: 9px;
+    }
+
+    .section07 .project-overlay {
+        padding: 9px;
+    }
+
+    .section07 .project-overlay p {
+        font-size: 12px;
+    }
+
+    .section07 .ca_btn button {
+        padding: 8px 10px;
+        font-size: 11px;
+    }
+
+    .modal-inner {
+        padding: 12px;
+    }
+}
+
+/* 모션 최소화 설정을 사용하는 방문자 배려 */
+@media (prefers-reduced-motion: reduce) {
+    .section07 .project-card > img,
+    .section07 .project-overlay,
+    .section02 .skill img,
+    .section02 .skill i {
+        transition: none;
+    }
 }
