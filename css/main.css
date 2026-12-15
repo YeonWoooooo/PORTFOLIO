@@ -179,6 +179,9 @@ header .nav__link:nth-child(5).active~.nav__light {background-color: var(--bell-
 .section02 .info_edu .edu_date {font-size: 20px; font-weight: 700; color: #fff; margin-bottom: 5px; background: #5907a5; display: inline-block; padding: 5px 10px; border-radius: 5px;}
 .section02 .info_edu .edu_tit {font-size: 22px; margin-bottom: 5px; font-weight: 600; display: flex; align-items: center;}
 .section02 .edu_p {display: none;}
+.section02 .info_edu .edu_text:first-child .edu_p {display: block;}
+.section02 .info_edu .edu_text:first-child {cursor: pointer;}
+.section02 .info_edu .edu_text:first-child .edu_icon {transform: rotate(180deg);}
 .section02 .edu_text p {padding: 0;}
 .edu {margin-bottom: 30px;}
 .section02 .info_edu .edu_icon {transition: transform 0.3s; font-size: 0.6em; border-bottom: none; margin-left: 10px; display: inline-block;}
@@ -371,6 +374,7 @@ header .nav__link:nth-child(5).active~.nav__light {background-color: var(--bell-
 .section07 .item {
     width: 100%;
     min-width: 0;
+    max-height: 450px;
 }
 
 .section07 .item.hide {
@@ -507,6 +511,19 @@ PROJECT MODAL
     height: auto;
     object-fit: contain;
     background: #fff;
+    box-shadow: 5px 5px 6px 1px #cac8c8;
+}
+
+/* 이미지가 1개일 때 가운데 정렬 */
+.modal-content.single-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content.single-image img {
+    width: 60%;
+    object-fit: contain;
 }
 
 /* 첫 번째 표지 이미지 */
