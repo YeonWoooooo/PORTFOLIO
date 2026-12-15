@@ -88,18 +88,23 @@ $(document).ready(function() {
     })
     })
 
-    $('.edu_text').off('click').on('click', function() {
+    // 첫 번째 경력사항 초기 열림
+    $('.info_edu:not(.edu) .edu_text:first-child').addClass('active');
+    $('.info_edu:not(.edu) .edu_text:first-child .edu_p').show();
+
+    // 경력사항 클릭 이벤트
+    $('.info_edu:not(.edu) .edu_text').off('click').on('click', function() {
         const $this = $(this);
         const $target = $this.find('.edu_p');
 
         // 다른 항목 닫기
-        $('.edu_text').not($this).removeClass('active');
-        $('.edu_p').not($target).slideUp();
+        $('.info_edu:not(.edu) .edu_text').not($this).removeClass('active');
+        $('.info_edu:not(.edu) .edu_text .edu_p').not($target).slideUp();
 
-        // 현재 항목의 열림 상태 반전
+        // 현재 항목 열기/닫기
         const isOpening = !$target.is(':visible');
         $this.toggleClass('active', isOpening);
-        $target.slideToggle();
+        $target.stop(true, true).slideToggle();
     });
 
     //skill bar
@@ -242,23 +247,28 @@ $('.section07 .project-card').on('click', function() {
     const $images = $project.find('.project-images img');
     const $modalContent = $('.project-modal .modal-content');
 
-    $modalContent.empty();
+    $modalContent.empty().removeClass('single-image');
 
     $images.each(function() {
 
-        const src = $(this).attr('src');
+    const src = $(this).attr('src');
 
-        if (src) {
-            $('<img>', {
-                src: src,
-                alt: $(this).attr('alt') || ''
-            }).appendTo($modalContent);
-        }
+    if (src) {
+        $('<img>', {
+            src: src,
+            alt: $(this).attr('alt') || ''
+        }).appendTo($modalContent);
+    }
 
-    });
+});
 
-    $('.project-modal').addClass('show');
-    $('body').css('overflow', 'hidden');
+// 이미지가 1개라면 가운데 정렬 클래스 추가
+if ($modalContent.find('img').length === 1) {
+    $modalContent.addClass('single-image');
+}
+
+$('.project-modal').addClass('show');
+$('body').css('overflow', 'hidden');
 
 });
 
