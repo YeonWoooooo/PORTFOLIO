@@ -178,15 +178,42 @@ header .nav__link:nth-child(5).active~.nav__light {background-color: var(--bell-
 .edu_text p span {color: #5907a5; font-weight: 700; border-bottom: 1px solid #c1c1c1;}
 .section02 .info_edu .edu_date {font-size: 20px; font-weight: 700; color: #fff; margin-bottom: 5px; background: #5907a5; display: inline-block; padding: 5px 10px; border-radius: 5px;}
 .section02 .info_edu .edu_tit {font-size: 22px; margin-bottom: 5px; font-weight: 600; display: flex; align-items: center;}
-.section02 .edu_p {display: none;}
-.section02 .info_edu .edu_text:first-child .edu_p {display: block;}
-.section02 .info_edu .edu_text:first-child {cursor: pointer;}
-.section02 .info_edu .edu_text:first-child .edu_icon {transform: rotate(180deg);}
-.section02 .edu_text p {padding: 0;}
-.edu {margin-bottom: 30px;}
-.section02 .info_edu .edu_icon {transition: transform 0.3s; font-size: 0.6em; border-bottom: none; margin-left: 10px; display: inline-block;}
-.section02 .info_edu .edu_text.active .edu_p {padding: 0 0 10px;}
-.section02 .info_edu .edu_text.active .edu_icon {transform: rotate(180deg);}
+
+.section02 .edu_p {
+    display: none;
+}
+
+.section02 .edu_text p {
+    padding: 0;
+}
+
+.edu {
+    margin-bottom: 30px;
+}
+
+/* 경력사항 아코디언 */
+.section02 .info_edu:not(.edu) .edu_text {
+    cursor: pointer;
+}
+
+.section02 .info_edu:not(.edu) .edu_icon {
+    transition: transform 0.3s ease;
+    transform: rotate(0deg);
+    transform-origin: center;
+    font-size: 0.6em;
+    border-bottom: none;
+    margin-left: 10px;
+    display: inline-block;
+}
+
+.section02 .info_edu:not(.edu) .edu_text.active .edu_p {
+    padding: 0 0 10px;
+}
+
+.section02 .info_edu:not(.edu) .edu_text.active .edu_icon {
+    transform: rotate(180deg);
+}
+
 /*license*/
 .license ul {display: flex; flex-wrap: wrap; text-align: center; justify-content: space-between;}
 .license ul li {font-size: 20px; width: 30%; margin-bottom: 30px; font-size: 18px; font-weight: 200;}
