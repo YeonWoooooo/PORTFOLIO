@@ -88,24 +88,42 @@ $(document).ready(function() {
     })
     })
 
-    // 첫 번째 경력사항 초기 열림
-    $('.info_edu:not(.edu) .edu_text:first-child').addClass('active');
-    $('.info_edu:not(.edu) .edu_text:first-child .edu_p').show();
+    
+// 첫 번째 경력사항 초기 열림
+const $careerItems = $('.section02 .info_edu:not(.edu) .edu_text');
 
-    // 경력사항 클릭 이벤트
-    $('.info_edu:not(.edu) .edu_text').off('click').on('click', function() {
-        const $this = $(this);
-        const $target = $this.find('.edu_p');
+// 기존 상태 초기화
+$careerItems.removeClass('active');
+$careerItems.children('.edu_p').hide();
 
-        // 다른 항목 닫기
-        $('.info_edu:not(.edu) .edu_text').not($this).removeClass('active');
-        $('.info_edu:not(.edu) .edu_text .edu_p').not($target).slideUp();
+// 첫 번째 경력사항 열기
+const $firstCareer = $careerItems.first();
+$firstCareer.addClass('active');
+$firstCareer.children('.edu_p').show();
 
-        // 현재 항목 열기/닫기
-        const isOpening = !$target.is(':visible');
-        $this.toggleClass('active', isOpening);
-        $target.stop(true, true).slideToggle();
-    });
+// 경력사항 클릭 이벤트
+$careerItems.off('click.careerAccordion').on('click.careerAccordion', function() {
+    const $this = $(this);
+    const $target = $this.children('.edu_p');
+    const isOpening = !$this.hasClass('active');
+
+    // 다른 경력사항 닫기
+    $careerItems.not($this)
+        .removeClass('active')
+        .children('.edu_p')
+        .stop(true, true)
+        .slideUp(200);
+
+    // 선택한 경력사항 열기 또는 닫기
+    if (isOpening) {
+        $this.addClass('active');
+        $target.stop(true, true).slideDown(200);
+    } else {
+        $this.removeClass('active');
+        $target.stop(true, true).slideUp(200);
+    }
+});
+
 
     //skill bar
     function barAnimation(){
